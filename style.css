@@ -1,0 +1,122 @@
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+:root {
+    --olive-main: #8A9A5B;
+    --olive-dark: #6B7F4D;
+    --olive-darker: #4A5A34;
+    --beige-light: #F5F5DC;
+    --beige-card: #FAF9F0;
+    --beige-medium: #E8E4CD;
+    --shadow-retro: 6px 6px 0px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', monospace; background-color: var(--beige-light); color: #333; line-height: 1.6; padding-bottom: 60px; }
+
+/* ===== ШАПКА И НАВИГАЦИЯ ===== */
+header { background-color: var(--olive-main); color: white; padding: 25px 0; text-align: center; border-bottom: 3px solid var(--olive-darker); }
+.header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+h1 { font-size: 2.8rem; margin-bottom: 10px; }
+.subtitle { font-size: 1.2rem; opacity: 0.9; max-width: 800px; margin: 0 auto; }
+.main-nav { background-color: white; border-bottom: 2px solid var(--olive-dark); }
+.nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; }
+.nav-btn { background: none; border: none; padding: 18px 35px; font-size: 1.3rem; font-weight: bold; color: var(--olive-dark); cursor: pointer; transition: all 0.3s; border-radius: 0; position: relative; }
+.nav-btn:hover { background-color: var(--beige-light); color: var(--olive-darker); }
+.nav-btn.active { color: var(--olive-darker); background-color: var(--beige-light); }
+.nav-btn.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 4px; background-color: var(--olive-main); }
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+.container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+.content-section { display: none; animation: fadeIn 0.5s ease; }
+.content-section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== КАРТОЧКИ ===== */
+.topics-grid, .tasks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; margin-top: 25px; }
+.topic-card, .task-card { background-color: var(--beige-card); border: 2px solid var(--olive-dark); padding: 25px; cursor: pointer; transition: all 0.3s; border-radius: 0; box-shadow: var(--shadow-retro) rgba(107, 142, 35, 0.2); }
+.topic-card:hover, .task-card:hover { transform: translate(4px, 4px); box-shadow: 3px 3px 0px rgba(107, 142, 35, 0.1); background-color: #f8f6e7; }
+.topic-card h3, .task-card h3 { color: var(--olive-darker); margin-bottom: 12px; font-size: 1.5rem; }
+
+/* ===== ДЕТАЛЬНАЯ СТРАНИЦА ===== */
+.theory-detail, .tasks-detail, .test-container { background-color: white; border: 2px solid var(--olive-dark); padding: 35px; border-radius: 0; box-shadow: var(--shadow-retro) rgba(107, 142, 35, 0.15); margin-top: 20px; }
+.back-btn { background-color: var(--olive-dark); color: white; border: none; padding: 12px 25px; font-size: 1rem; cursor: pointer; margin-bottom: 25px; border-radius: 0; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.3s; }
+.back-btn:hover { background-color: var(--olive-darker); }
+
+/* ===== НАВИГАЦИЯ ПО СТРАНИЦАМ ТЕОРИИ ===== */
+.theory-pages { display: none; }
+.theory-page { display: none; animation: fadeIn 0.5s ease; }
+.theory-page.active { display: block; }
+.page-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--olive-main); }
+.page-btn { background-color: var(--olive-main); color: white; border: none; padding: 12px 25px; font-size: 1rem; cursor: pointer; border-radius: 0; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.3s; }
+.page-btn:hover { background-color: var(--olive-dark); }
+.page-btn:disabled { background-color: #cccccc; cursor: not-allowed; }
+.page-indicator { font-weight: bold; color: var(--olive-darker); }
+
+/* ===== КНОПКА ВОЗВРАТА НА ГЛАВНЫЙ ЭКРАН ===== */
+.return-main-btn { background-color: var(--olive-main); color: white; border: none; padding: 12px 25px; font-size: 1rem; cursor: pointer; margin: 20px 10px 0 0; border-radius: 0; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.3s; }
+.return-main-btn:hover { background-color: var(--olive-darker); }
+
+/* ===== ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ ===== */
+.more-info-btn { background-color: var(--beige-light); color: var(--olive-darker); border: 2px solid var(--olive-main); padding: 12px 25px; font-size: 1rem; cursor: pointer; margin: 30px auto 15px; border-radius: 0; font-weight: bold; display: block; transition: all 0.3s; }
+.more-info-btn:hover { background-color: var(--olive-main); color: white; }
+.more-info-content { display: none; margin-top: 20px; padding: 25px; background-color: #f9f9f5; border: 2px solid #ddd; border-radius: 0; border-left: 5px solid var(--olive-main); }
+.more-info-content.show { display: block; animation: fadeIn 0.5s ease; }
+
+/* ===== ТЕОРИЯ ===== */
+.theory-content h2 { color: var(--olive-darker); margin-bottom: 25px; padding-bottom: 15px; border-bottom: 3px solid var(--olive-main); }
+.theory-content h3 { color: var(--olive-dark); margin: 25px 0 15px 0; padding-bottom: 8px; border-bottom: 1px solid #e0e0e0; }
+.theory-content ul, .theory-content ol { margin-left: 25px; margin-bottom: 20px; }
+.theory-content li { margin-bottom: 10px; }
+.theory-content table { width: 100%; border-collapse: collapse; margin: 20px 0; border: 2px solid var(--olive-dark); }
+.theory-content th { background-color: var(--olive-main); color: white; padding: 15px; text-align: left; border: 1px solid var(--olive-dark); }
+.theory-content td { padding: 12px 15px; border: 1px solid #ddd; }
+.theory-content tr:nth-child(even) { background-color: #f9f9f9; }
+.example-box { background-color: #f0f7f0; padding: 15px; margin: 15px 0; border-left: 4px solid var(--olive-main); border-radius: 0; }
+.code-block { background-color: #2d2d2d; color: #f8f8f2; padding: 20px; margin: 15px 0; border-radius: 0; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.95rem; }
+.code-comment { color: #6a9955; }
+
+/* ===== ПРАКТИЧЕСКИЕ ЗАДАНИЯ ===== */
+.task-item { margin-bottom: 25px; padding: 20px; border: 2px solid #e0e0e0; background-color: #fdfdfd; border-radius: 0; }
+.task-question { margin-bottom: 15px; font-weight: 600; color: #333; }
+.task-actions { display: flex; gap: 15px; align-items: center; margin-top: 15px; }
+.answer-btn { background-color: var(--olive-main); color: white; border: none; padding: 10px 20px; font-size: 1rem; cursor: pointer; border-radius: 0; font-weight: bold; transition: background-color 0.3s; }
+.answer-btn:hover { background-color: var(--olive-dark); }
+.answer-btn.showing { background-color: var(--olive-darker); }
+.answer-content { display: none; margin-top: 20px; padding: 20px; background-color: #f9fcf9; border: 2px solid #d4edda; border-radius: 0; border-left: 5px solid var(--olive-main); }
+.answer-content.show { display: block; animation: fadeIn 0.5s ease; }
+
+/* ===== ИТОГОВЫЙ ТЕСТ ===== */
+.test-question { margin-bottom: 30px; padding: 20px; border: 2px solid #e0e0e0; background-color: #fdfdfd; border-radius: 0; }
+.test-options { margin-top: 15px; }
+.test-option { margin: 10px 0; padding: 10px; border: 1px solid #ddd; cursor: pointer; transition: all 0.2s; }
+.test-option:hover { background-color: #f0f5f0; border-color: var(--olive-main); }
+.test-option.selected { background-color: #e1f0e1; border-color: var(--olive-main); }
+.test-results { display: none; margin-top: 30px; padding: 25px; background-color: #f9f9f5; border: 2px solid var(--olive-dark); border-radius: 0; }
+.test-results.show { display: block; }
+.result-grade { font-size: 1.8rem; font-weight: bold; margin: 15px 0; }
+.grade-5 { color: #28a745; }
+.grade-4 { color: #ffc107; }
+.grade-3 { color: #fd7e14; }
+.grade-2 { color: #dc3545; }
+.finish-test-btn { background-color: var(--olive-darker); color: white; border: none; padding: 15px 30px; font-size: 1.2rem; cursor: pointer; margin: 20px 0; border-radius: 0; font-weight: bold; transition: background-color 0.3s; }
+.finish-test-btn:hover { background-color: #3a492a; }
+
+/* ===== ОКОШКО ОБРАТНОЙ СВЯЗИ ===== */
+.feedback-window { position: fixed; bottom: 100px; right: 20px; width: 300px; background-color: var(--beige-medium); border: 3px solid var(--olive-dark); border-radius: 0; box-shadow: var(--shadow-retro) rgba(0,0,0,0.2); z-index: 1000; }
+.feedback-header { background-color: var(--beige-medium); color: var(--olive-darker); padding: 15px; font-weight: bold; cursor: pointer; border-bottom: 2px solid var(--olive-main); }
+.feedback-content { padding: 20px; display: none; }
+.feedback-content.show { display: block; }
+.feedback-email { background-color: #f8f9fa; padding: 15px; margin-top: 10px; border: 1px solid #ddd; font-family: 'Courier New', monospace; text-align: center; }
+
+/* ===== ФУТЕР ===== */
+footer { position: fixed; bottom: 0; width: 100%; background-color: var(--olive-darker); color: #E0D6B2; text-align: center; padding: 20px 0; border-top: 3px solid var(--olive-main); font-size: 1.1rem; }
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    h1 { font-size: 2.2rem; }
+    .topics-grid, .tasks-grid { grid-template-columns: 1fr; }
+    .nav-container { flex-direction: column; }
+    .nav-btn { padding: 15px; }
+    .theory-detail, .tasks-detail, .test-container { padding: 20px; }
+    .feedback-window { width: 280px; right: 10px; bottom: 90px; }
+    .page-nav { flex-direction: column; gap: 15px; }
+}

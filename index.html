@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка к ЕГЭ по информатике</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <div class="header-container">
+            <h1><i class="fas fa-laptop-code"></i> Подготовка к ЕГЭ по информатике</h1>
+            <p class="subtitle">Образовательная платформа с расширенными материалами и заданиями для эффективной подготовки</p>
+        </div>
+    </header>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection('theory')"><i class="fas fa-book"></i> Теория</button>
+            <button class="nav-btn" onclick="showSection('practice')"><i class="fas fa-tasks"></i> Практика</button>
+            <button class="nav-btn" onclick="showSection('test')"><i class="fas fa-clipboard-check"></i> Итоговый тест</button>
+        </div>
+    </nav>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="container">
+        <!-- РАЗДЕЛ ТЕОРИИ -->
+        <section id="theory-section" class="content-section active">
+            <div id="theory-list">
+                <h2><i class="fas fa-graduation-cap"></i> Теоретические материалы для ЕГЭ</h2>
+                <p>Выберите тему для изучения подробного теоретического материала по программе ЕГЭ по информатике.</p>
+                <div class="topics-grid">
+                    <div class="topic-card" onclick="openTopic('systems')">
+                        <h3><i class="fas fa-calculator"></i> Системы счисления</h3>
+                        <p>Подробный разбор перевода чисел, арифметических операций и представления чисел в компьютере.</p>
+                    </div>
+                    <div class="topic-card" onclick="openTopic('algorithms')">
+                        <h3><i class="fas fa-project-diagram"></i> Основы алгоритмизации</h3>
+                        <p>Исполнители, алгоритмы, блок-схемы и базовые алгоритмические конструкции с примерами.</p>
+                    </div>
+                    <div class="topic-card" onclick="openTopic('programming')">
+                        <h3><i class="fas fa-code"></i> Основы программирования</h3>
+                        <p>Переменные, типы данных, операторы, ветвления, циклы и работа с массивами в Python.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ДЕТАЛЬНАЯ ТЕОРИЯ -->
+            <div id="theory-detail" style="display: none;"></div>
+        </section>
+
+        <!-- РАЗДЕЛ ПРАКТИКИ -->
+        <section id="practice-section" class="content-section">
+            <div id="practice-list">
+                <h2><i class="fas fa-dumbbell"></i> Практические задания для подготовки</h2>
+                <p>Выберите тему для отработки заданий. Отмечайте галочкой те, которые успешно выполнили.</p>
+                <div class="tasks-grid">
+                    <div class="task-card" data-task-topic="systems">
+                        <h3><i class="fas fa-calculator"></i> Задания: Системы счисления</h3>
+                        <p>6 заданий на перевод чисел и выполнение арифметических операций в различных системах счисления.</p>
+                        <div class="task-meta">
+                            <div class="task-check" onclick="event.stopPropagation()">
+                                <input type="checkbox" id="progress-systems" onchange="saveProgress('systems', this.checked)">
+                                <label for="progress-systems">Выполнено</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-card" data-task-topic="algorithms">
+                        <h3><i class="fas fa-project-diagram"></i> Задания: Алгоритмы</h3>
+                        <p>6 заданий на анализ работы исполнителей, построение блок-схем и написание алгоритмов.</p>
+                        <div class="task-meta">
+                            <div class="task-check" onclick="event.stopPropagation()">
+                                <input type="checkbox" id="progress-algorithms" onchange="saveProgress('algorithms', this.checked)">
+                                <label for="progress-algorithms">Выполнено</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-card" data-task-topic="programming">
+                        <h3><i class="fas fa-code"></i> Задания: Программирование</h3>
+                        <p>6 заданий на анализ кода, поиск ошибок и написание фрагментов программ на Python.</p>
+                        <div class="task-meta">
+                            <div class="task-check" onclick="event.stopPropagation()">
+                                <input type="checkbox" id="progress-programming" onchange="saveProgress('programming', this.checked)">
+                                <label for="progress-programming">Выполнено</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ДЕТАЛЬНЫЙ СПИСОК ЗАДАНИЙ -->
+            <div id="tasks-detail" style="display: none;"></div>
+        </section>
+
+        <!-- РАЗДЕЛ ИТОГОВОГО ТЕСТА -->
+        <section id="test-section" class="content-section">
+            <div id="test-list">
+                <h2><i class="fas fa-clipboard-check"></i> Итоговый тест для проверки знаний</h2>
+                <p>Пройдите итоговый тест из 12 вопросов по всем темам. Проверьте свои знания перед экзаменом!</p>
+                <div style="text-align: center; margin: 40px 0;">
+                    <button class="finish-test-btn" onclick="startTest()"><i class="fas fa-play-circle"></i> Начать итоговый тест</button>
+                </div>
+            </div>
+
+            <!-- ТЕСТ -->
+            <div id="test-detail" style="display: none;"></div>
+        </section>
+    </div>
+
+    <!-- ОКОШКО ОБРАТНОЙ СВЯЗИ -->
+    <div class="feedback-window">
+        <div class="feedback-header" onclick="toggleFeedback()">
+            <i class="fas fa-envelope"></i> Обратная связь
+        </div>
+        <div id="feedback-content" class="feedback-content">
+            <p>Если у вас есть вопросы, предложения или вы нашли ошибку, напишите нам:</p>
+            <div class="feedback-email">
+                <strong>0_dudus_fet_0@mail.ru</strong>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">Мы ответим в течение 1-2 рабочих дней</p>
+        </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="header-container">
+            <p>Образовательная платформа для подготовки к Единому Государственному Экзамену по информатике</p>
+            <p><strong>Автор: Фельдшеров Д.А.</strong> © 2023 Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
